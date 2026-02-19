@@ -1,0 +1,896 @@
+/* --- 0. Variables & Global Reset --- */
+:root {
+    --color-primary: #0056b3; /* Primary Blue */
+    --color-accent: #00a896; /* Teal Accent */
+    --color-dark: #1a237e; /* Deep Navy for text on light backgrounds */
+    --color-text-light: #ffffff; /* White text for dark backgrounds */
+    --color-light-bg: #f7f9fb; /* Very Light Grey Background Section */
+    --color-nav-bg: #FFFFFF;
+    --color-glass-bg: rgba(255, 255, 255, 0.8); /* Lighter Glass for light theme */
+    --shadow-soft: 0 6px 20px rgba(0, 86, 179, 0.1);
+    --transition-speed: 0.35s ease-out;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--color-text-light); /* WHITE BASE THEME */
+    color: var(--color-dark);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+    transition: color var(--transition-speed);
+}
+
+a:hover {
+    color: var(--color-accent);
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    line-height: 1.2;
+}
+
+/* --- 1. Page Loader & Progress --- */
+#loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-text-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.spinner {
+    border: 4px solid var(--color-primary);
+    border-top: 4px solid var(--color-accent);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: var(--color-accent);
+    width: 0%;
+    z-index: 1000;
+}
+
+
+/* --- 2. Navigation Bar --- */
+#navbar {
+    position: sticky;
+    top: 0;
+    background: var(--color-nav-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0, 86, 179, 0.1);
+    z-index: 900;
+    padding: 15px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.6em;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+#main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.nav-link {
+    color: var(--color-dark);
+    padding: 10px 15px;
+    display: block;
+    position: relative;
+    font-weight: 600;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background-color: var(--color-accent);
+    transition: width var(--transition-speed), left var(--transition-speed);
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+    left: 0;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+/* --- 3. Section Styling --- */
+.content-section {
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.light-bg {
+    background-color: var(--color-light-bg);
+}
+
+.section-title {
+    font-size: 2.5em;
+    text-align: center;
+    margin-bottom: 15px;
+    color: var(--color-dark);
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--color-accent);
+    margin: 10px auto 0;
+}
+
+.subtitle {
+    text-align: center;
+    margin-bottom: 50px;
+    color: #666;
+}
+
+/* --- 4. Home Hero Section --- */
+.hero-section {
+    height: 90vh; /* Slightly smaller for better flow on a multi-section page */
+    display: flex;
+    align-items: center;
+    position: relative;
+    /* Placeholder background image - use a light, airy image */
+    background: url('https://via.placeholder.com/1600x900/E0F0FF/0056b3?text=Bright+Optical+Setting') center center/cover no-repeat;
+    overflow: hidden;
+}
+
+.hero-background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.6); /* Light overlay */
+}
+
+/* Floating Shapes (Subtle motion) */
+.hero-background-overlay::before, .hero-background-overlay::after {
+    content: '';
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border: 3px solid var(--color-primary);
+    border-radius: 20%;
+    animation: float 30s infinite ease-in-out;
+}
+.hero-background-overlay::before { top: 15%; left: 5%; opacity: 0.1; }
+.hero-background-overlay::after { bottom: 20%; right: 10%; opacity: 0.1; width: 80px; height: 80px; animation-duration: 20s;}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(15px, -15px) rotate(10deg); }
+    50% { transform: translate(-10px, 10px) rotate(-5deg); }
+    75% { transform: translate(20px, 5px) rotate(15deg); }
+}
+
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 700px;
+}
+
+.hero-content h1 {
+    font-size: 5em;
+    color: var(--color-primary);
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.4em;
+    margin-bottom: 30px;
+    color: var(--color-dark);
+    opacity: 0.8;
+}
+
+/* --- 5. Buttons & CTAs (Ripple Effect) --- */
+.cta-button {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: var(--color-accent);
+    color: white;
+    font-weight: 700;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    box-shadow: 0 5px 15px rgba(0, 168, 150, 0.4);
+    transition: box-shadow var(--transition-speed), transform 0.2s;
+}
+
+.cta-button:hover {
+    background-color: var(--color-primary);
+    box-shadow: 0 8px 20px rgba(0, 86, 179, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Ripple Effect */
+.ripple-button::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: white;
+    border-radius: 50%;
+    transform: scale(0);
+    opacity: 0.4;
+    pointer-events: none;
+    transition: transform 0.5s, opacity 0.5s;
+}
+
+.cta-button:active::after {
+    transform: scale(2.5);
+    opacity: 0;
+}
+
+/* --- 6. Glassmorphism & Card Design (Light Theme Variation) --- */
+.glass-card {
+    background: var(--color-glass-bg); /* White semi-transparent */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(0, 86, 179, 0.15);
+    box-shadow: var(--shadow-soft);
+    padding: 30px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 30px rgba(0, 86, 179, 0.25);
+}
+
+/* --- 7. Product Showcase --- */
+.filter-bar {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.filter-btn {
+    background: none;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 8px 20px;
+    margin: 5px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.filter-btn:hover {
+    background: rgba(0, 86, 179, 0.1);
+}
+
+.filter-btn.active {
+    background: var(--color-primary);
+    color: var(--color-text-light);
+    border-color: var(--color-primary);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    text-align: center;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 168, 150, 0.2);
+}
+
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.05); /* Hover Zoom Effect */
+}
+
+.product-card h3 {
+    color: var(--color-primary);
+    margin: 15px 0 5px;
+}
+
+.product-card p {
+    color: #555;
+    padding-bottom: 15px;
+}
+
+/* --- 8. Services Grid --- */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    text-align: center;
+    padding: 30px;
+}
+
+.service-card .icon {
+    font-size: 2.5em;
+    display: block;
+    margin-bottom: 15px;
+    transition: transform 0.3s;
+}
+
+.service-card h3 {
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+.service-card:hover .icon {
+    transform: scale(1.15) rotate(5deg);
+    color: var(--color-accent);
+}
+
+/* --- 9. Why Choose Us (Staggered Reveal) --- */
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.feature-item {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.feature-item.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.feature-icon {
+    font-size: 2.5em;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.feature-item h4 {
+    color: var(--color-dark);
+    margin-bottom: 5px;
+}
+
+
+/* --- 10. Contact Page Layout --- */
+.contact-layout {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.contact-form-wrapper {
+    flex: 1 1 50%; 
+    min-width: 300px;
+}
+
+.contact-info-map {
+    flex: 1 1 45%;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.contact-form-wrapper h3, .info-card h4, .map-card h4 {
+    margin-bottom: 20px;
+    color: var(--color-primary);
+}
+
+/* Form Styling */
+.form-group {
+    margin-bottom: 15px;
+}
+
+#contactForm input, #contactForm textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: var(--color-text-light);
+    color: var(--color-dark);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#contactForm input:focus, #contactForm textarea:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 5px rgba(0, 168, 150, 0.5);
+    outline: none;
+}
+
+.form-status {
+    margin-top: 15px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Contact Info & Social */
+.contact-link {
+    color: var(--color-dark);
+    display: block;
+    margin-bottom: 8px;
+}
+.contact-link:hover {
+    color: var(--color-accent);
+}
+
+.social-links {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+.social-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    transition: background 0.3s, transform 0.2s;
+}
+.social-icon:hover {
+    background: var(--color-accent);
+    transform: scale(1.05);
+}
+
+.map-placeholder {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.map-note {
+    font-size: 0.8em;
+    text-align: center;
+    padding-top: 10px;
+    color: #666;
+}
+
+
+/* --- 11. Footer --- */
+.footer {
+    background-color: var(--color-light-bg); /* Light grey section */
+    padding: 50px 0 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    color: var(--color-dark);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding-bottom: 30px;
+}
+
+.footer-col {
+    min-width: 180px;
+    margin-bottom: 20px;
+    padding: 0 15px;
+}
+
+.footer-col h4 {
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    color: var(--color-primary);
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col li {
+    margin-bottom: 8px;
+}
+
+.footer-col a {
+    color: var(--color-dark);
+    opacity: 0.8;
+}
+
+.footer-socials a {
+    display: inline-block;
+    width: 35px;
+    height: 35px;
+    line-height: 35px;
+    text-align: center;
+    background: var(--color-primary);
+    border-radius: 50%;
+    margin-right: 8px;
+    color: white;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    font-size: 0.9em;
+    color: #777;
+}
+
+/* =================================
+   RESPONSIVENESS (Mobile First adjustments)
+   ================================= */
+
+@media (max-width: 1100px) {
+    .hero-content h1 {
+        font-size: 4em;
+    }
+    .contact-form-wrapper, .contact-info-map {
+        flex: 1 1 100%; /* Stacked on smaller laptops/tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 2.2em;
+    }
+    
+    /* Nav Toggle */
+    .menu-toggle {
+        display: block;
+    }
+    #main-nav {
+        display: none;
+        position: absolute;
+        top: 70px; /* Adjust based on navbar height */
+        left: 0;
+        width: 100%;
+        background: var(--color-nav-bg);
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        padding-bottom: 10px;
+    }
+    #main-nav.open {
+        display: block;
+    }
+    #main-nav ul {
+        flex-direction: column;
+        padding: 10px 0;
+    }
+    #main-nav li {
+        text-align: center;
+    }
+    .nav-link {
+        padding: 12px 0;
+    }
+    
+    /* Hero */
+    .hero-section {
+        text-align: center;
+        height: 80vh;
+    }
+    .hero-content h1 {
+        font-size: 3em;
+    }
+    .hero-content p {
+        font-size: 1.1em;
+    }
+    
+    /* Footer */
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-col {
+        min-width: 100%;
+    }
+    .footer-socials {
+        justify-content: center;
+    }
+}
+
+
+
+/* ================= CONTACT SECTION ================= */
+
+#contact {
+    background: #f9fbff;
+}
+
+/* Section Title */
+#contact .section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+#contact .section-title h2 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+#contact .section-title p {
+    color: #666;
+    font-size: 1rem;
+    margin-top: 10px;
+}
+
+#contact .section-title .line {
+    width: 80px;
+    height: 4px;
+    background: var(--secondary-color);
+    margin: 0 auto;
+    border-radius: 5px;
+}
+
+/* Contact Layout */
+.contact-container {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+
+/* Left Side Info */
+.contact-info {
+    flex: 1;
+    min-width: 300px;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    transition: 0.3s ease;
+}
+
+.info-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.info-item i {
+    font-size: 1.4rem;
+    color: var(--secondary-color);
+    margin-right: 15px;
+    margin-top: 5px;
+}
+
+.info-item h4 {
+    margin-bottom: 5px;
+    color: var(--primary-color);
+}
+
+.info-item p {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.info-item a {
+    text-decoration: none;
+    color: #555;
+    transition: 0.3s;
+}
+
+.info-item a:hover {
+    color: var(--secondary-color);
+}
+
+/* Map Section */
+.contact-map {
+    flex: 1;
+    min-width: 300px;
+    height: 400px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.contact-map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+
+    #contact .section-title h2 {
+        font-size: 2rem;
+    }
+
+    .contact-container {
+        flex-direction: column;
+    }
+
+    .contact-map {
+        height: 300px;
+    }
+
+    .info-item {
+        padding: 15px;
+    }
+}
+
+/* --- WhatsApp Floating Button --- */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .whatsapp-float:hover { transform: scale(1.1); }
+      
+
+.hero h1 { font-size: 2rem; }
+            .product-grid { grid-template-columns: 1fr; }
+            .whatsapp-float { right: 20px; bottom: 20px; }
+            .cta-btn { display: none; } /* 
+
+
+            /* --- 7. Product Showcase --- */
+.filter-bar {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.filter-btn {
+    background: none;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 8px 20px;
+    margin: 5px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.filter-btn:hover {
+    background: rgba(0, 86, 179, 0.1);
+}
+
+.filter-btn.active {
+    background: var(--color-primary);
+    color: var(--color-text-light);
+    border-color: var(--color-primary);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive grid */
+    gap: 30px; /* Space between cards */
+    padding: 0 15px; /* Add some padding to the sides */
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden; /* Important for image containment */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    text-align: center;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 168, 150, 0.2);
+}
+
+.product-card img {
+    width: 100%;
+    height: 220px; /* Fixed height for consistent look */
+    object-fit: cover; /* Keeps images from stretching; covers the space */
+    transition: transform 0.5s ease;
+    display: block; /* Removes potential whitespace below images */
+}
+
+.product-card:hover img {
+    transform: scale(1.05); /* Hover Zoom Effect */
+}
+
+.product-card h3 {
+    color: var(--color-primary);
+    margin: 15px 0 5px;
+}
+
+.product-card p {
+    color: #555;
+    padding: 0 15px 15px; /* Add padding inside the card */
+}

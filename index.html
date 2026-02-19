@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision Prime Optics | See The World Clearly</title>
+    <meta name="description" content="Premium optical store offering high-quality eyewear, eye exams, and professional lens services.">
+    
+    <!-- Google Font Import: Professional look (Montserrat & Playfair Display) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Page Loader Overlay -->
+    <div id="loader-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress"></div>
+
+    <!-- Navigation Bar (Sticky & Animated) -->
+    <header id="navbar">
+        <div class="container nav-content">
+            <a href="#home" class="logo">PREMIER OPTICS</a>
+            <nav id="main-nav">
+                <ul>
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#products" class="nav-link">Products</a></li>
+                    <li><a href="#services" class="nav-link">Services</a></li>
+                    <li><a href="#why-choose" class="nav-link">Why Choose Us</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Home Page (Landing Section) -->
+       <section id="home" class="hero-section" style="background-image: url('https://t4.ftcdn.net/jpg/02/08/87/65/360_F_208876597_95kY23jTMOdcuhgjO3vHIbi1djvKf8Ke.jpg'); background-size: cover; background-position: center;">
+            <!-- Subtle background motion is achieved via CSS animation on a semi-transparent layer -->
+            <div class="hero-background-overlay"></div>
+            <div class="hero-content container">
+                <h1 class="slide-in-left">See the World Clearly</h1>
+                <p class="slide-in-left delay-1">Premium Quality Eyewear, Expert Eye Care, and Unmatched Professional Service.</p>
+                <p class="slide-in-left delay-1">OPTICS & CONTACT LENS CLINIC.</p>
+                <a href="#products" class="cta-button slide-in-left delay-2">Explore Collection</a>
+            </div>
+        </section>
+
+        <!-- 2. Product Showcase Section -->
+        <section id="products" class="content-section light-bg">
+            <div class="container">
+                <h2 class="section-title fade-in-scroll">Our Exclusive Collections</h2>
+                
+                <!-- Category Filters -->
+                <div class="filter-bar fade-in-scroll delay-1">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="men">Men</button>
+                    <button class="filter-btn" data-filter="women">Women</button>
+                    <button class="filter-btn" data-filter="sunglasses">Sunglasses</button>
+                    <button class="filter-btn" data-filter="contact">Contacts</button>
+                </div>
+
+                <!-- Product Grid with Specific Images -->
+                <div class="product-grid">
+                    <!-- Men's Frames -->
+                    <div class="product-card fade-in-scroll" data-category="men">
+                        <div class="card-inner">
+                            <img src="https://india.ray-ban.com/media/catalog/product/cache/9198bde1d0eff71feec5e39d680e88c5/0/r/0rb3025i_001_57_030a_new.png" alt="Classic Aviator Frame">
+                            <h3>Classic Aviator</h3>
+                            <p>Timeless design, perfect UV protection.</p>
+                        </div>
+                    </div>
+                    <!-- Women's Frames -->
+                    <div class="product-card fade-in-scroll" data-category="women">
+                        <div class="card-inner">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIC-aC5Vqw1sVjATHfu30fWTRj_aGO8ORmqQ&s" alt="Chic Cat-Eye Frame">
+                            <h3>Chic Cat-Eye</h3>
+                            <p>Elegant, sophisticated, and remarkably light.</p>
+                        </div>
+                    </div>
+
+                     <div class="product-card fade-in-scroll" data-category="women">
+    <div class="card-inner">
+        <img src="https://stshopprodin01assets.blob.core.windows.net/assets/prodcdnvisualizationassetstore/ae83c1c7-1fc7-476d-b119-a1606e100a19/FRAMEIMAGES/3_Quarter45_FBX.WEBP" alt="Elegant Round Frame">
+        <h3>Elegant Round</h3>
+        <p>Modern round frame with a premium feminine touch.</p>
+    </div>
+</div>
+
+
+                    <!-- Sunglasses -->
+                    <div class="product-card fade-in-scroll" data-category="sunglasses">
+                        <div class="card-inner">
+                            <img src="https://www.poppyeyewear.com/cdn/shop/files/PO-5005-C01.jpg?v=1716631870&width=3000" alt="Urban Explorer Sunglasses">
+                            <!-- <img src="https://via.placeholder.com/350x250/708090/FFFFFF?text=Premium+Sunglasses" alt="Urban Explorer Sunglasses"> -->
+                            <h3>Urban Explorer</h3>
+                            <p>Durable frames for the modern lifestyle.</p>
+                        </div>
+                    </div>
+                     <!-- Contact Lenses -->
+                     <div class="product-card fade-in-scroll" data-category="contact">
+                        <div class="card-inner">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSOcz42oY4cYdr2wACl6fCfffbHfNQPhUk9g&s" alt="Premium Contact Lenses">
+                            <h3>Daily Comfort Lenses</h3>
+                            <p>All-day hydration and clear vision.</p>
+                        </div>
+                    </div>
+                     <!-- Another Men's Frame -->
+                     <div class="product-card fade-in-scroll" data-category="men">
+                        <div class="card-inner">
+                            <img src="https://thumbs.dreamstime.com/b/eyeglasses-set-flat-fashion-accessory-black-icons-isolated-vector-illustration-54139611.jpg" alt="Modern Rectangle Frame">
+                            <h3>Modern Rectangle</h3>
+                            <p>Sharp lines for a professional edge.</p>
+                        </div>
+                    </div>
+                    <!-- Another Sunglasses -->
+                    <div class="product-card fade-in-scroll" data-category="sunglasses">
+                        <div class="card-inner">
+                            <img src="data:image/jpeg;base64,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" alt="Sport Wraparound">
+                            <h3>Sport Wraparound</h3>
+                            <p>Maximum protection for active users.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Services Page -->
+        <section id="services" class="content-section">
+            <div class="container">
+                <h2 class="section-title fade-in-scroll">Comprehensive Eye Care Services</h2>
+                <div class="services-grid">
+                    
+                    <div class="service-card glass-card fade-in-scroll">
+                        <span class="icon">👁️</span>
+                        <h3>Comprehensive Eye Checkup</h3>
+                        <p>Thorough diagnostic testing using state-of-the-art equipment.</p>
+                    </div>
+                    <div class="service-card glass-card fade-in-scroll delay-1">
+                        <span class="icon">🛠️</span>
+                        <h3>Frame Adjustment & Repair</h3>
+                        <p>Precision fitting and quick, professional adjustments for comfort.</p>
+                    </div>
+                    <div class="service-card glass-card fade-in-scroll delay-2">
+                        <span class="icon">🔬</span>
+                        <h3>Advanced Lens Replacement</h3>
+                        <p>High-index, progressive, and custom-coated lens options available.</p>
+                    </div>
+                    <div class="service-card glass-card fade-in-scroll delay-3">
+                        <span class="icon">💻</span>
+                        <h3>Computer Vision Glasses</h3>
+                        <p>Relief solutions for digital eye strain and blue light protection.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Why Choose Us Section (Light Grey Background) -->
+        <section id="why-choose" class="content-section light-bg">
+            <div class="container">
+                <h2 class="section-title fade-in-scroll">Why Trust Vision Prime?</h2>
+                <div class="feature-grid">
+                    
+                    <div class="feature-item reveal-stagger" data-delay="0">
+                        <span class="feature-icon">✅</span>
+                        <h4>Free Initial Eye Testing</h4>
+                        <p>Kickstart your journey with a complimentary professional assessment.</p>
+                    </div>
+                    <div class="feature-item reveal-stagger" data-delay="100">
+                        <span class="feature-icon">💎</span>
+                        <h4>Premium Quality Frames</h4>
+                        <p>Curated selection of durable, designer, and medical-grade materials.</p>
+                    </div>
+                    <div class="feature-item reveal-stagger" data-delay="200">
+                        <span class="feature-icon">💰</span>
+                        <h4>Affordable Pricing</h4>
+                        <p>Exceptional value without compromising the quality of your vision.</p>
+                    </div>
+                    <div class="feature-item reveal-stagger" data-delay="300">
+                        <span class="feature-icon">👨‍⚕️</span>
+                        <h4>Experienced Optometrists</h4>
+                        <p>Led by certified professionals with decades of clinical experience.</p>
+                    </div>
+                    <div class="feature-item reveal-stagger" data-delay="400">
+                        <span class="feature-icon">🔒</span>
+                        <h4>Secure & Trusted Service</h4>
+                        <p>Your eye health records and data are kept with the highest security.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+          <!-- 5. Contact Us Page (Themed to match the image layout) -->
+        <section id="contact" class="section-padding">
+    <div class="section-title">
+        <h2>Get In Touch</h2>
+        <div class="line"></div>
+        <p>Connect with us today to experience premium-quality solutions.</p>
+    </div>
+
+    <div class="contact-container">
+        <div class="contact-info">
+            <!-- Address Item (Clickable) -->
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <h4>Address</h4>
+                    <p>
+              <a href="https://www.google.com/maps/search/?api=1&query=TME+Edutech+Abroad+Education+Consultant+near+Koliwada+Hotel+State+Bank+Nagar+Hingane+Home+Colony+Karvenagar+Pune+Maharashtra"
+   target="_blank">
+   TME Edutech,<br>
+   Near Koliwada Hotel, State Bank Nagar,<br>
+   Hingane Home Colony, Karvenagar,<br>
+   Pune, Maharashtra
+</a>
+
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                    <h4>Phone</h4>
+                    <p><a href="tel:+918669421598">+91 86694 21598</a></p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <h4>Email</h4>
+                    <p><a href="mailto:support@ivaan-enterprises.in">support@ivaan-enterprises.in</a></p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <i class="fab fa-whatsapp"></i>
+                <div>
+                    <h4>WhatsApp</h4>
+                    <p><a href="https://wa.me/918669421598" target="_blank">Chat with us</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Section with "Click to Open" functionality -->
+        <div class="contact-map" style="position: relative;">
+             <a href="https://www.google.com/maps/search/?api=1&query=TME+Edutech+Abroad+Education+Consultant+near+Koliwada+Hotel+State+Bank+Nagar+Hingane+Home+Colony+Karvenagar+Pune+Maharashtra"
+"
+               target="_blank" 
+               style="display: block; width: 100%; height: 100%;">
+                
+                <!-- This overlay ensures the click registers even over the iframe -->
+                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 5; cursor: pointer;"></div>
+                
+               <iframe 
+    src="https://www.google.com/maps?q=TME+Edutech+Abroad+Education+Consultant+near+Koliwada+Hotel+State+Bank+Nagar+Hingane+Home+Colony+Karvenagar+Pune+Maharashtra&output=embed"
+    width="100%" 
+    height="100%" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
+            </a>
+        </div>
+    </div>
+</section>
+ <a href="https://wa.me/919309180324" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+</a>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Clinic Hours</h4>
+                <p>Mon - Fri: 9:00 AM - 6:00 PM</p>
+                <p>Sat: 10:00 AM - 4:00 PM</p>
+                <p>Sun: Closed</p>
+            </div>
+            <div class="footer-col social-col">
+                <h4>Follow Us</h4>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Facebook">F</a>
+                    <a href="#" aria-label="Twitter">T</a>
+                    <a href="#" aria-label="Instagram">I</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Vision Prime Optics. All rights reserved. | <a href="#">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
